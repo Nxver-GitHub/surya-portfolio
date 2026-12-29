@@ -202,6 +202,16 @@ export const licenses: readonly License[] = [
         careerEventId: "credence-ef-hackathon",
       },
       {
+        id: "ia-agent-in-the-loop",
+        name: "Agent proposes, human decides",
+        summary:
+          "Ran a bakery as a two-person shop with an AI agent that investigated its records, estimated each option's value and stated its confidence, while he made the final call, finishing 3rd of 193 solo players at Theory Ventures' Great Business Bake Off.",
+        grade: "silver",
+        carId: "big-back-bakery",
+        missionId: "theory-bake-off-2026",
+        careerEventId: "bake-off-theory",
+      },
+      {
         id: "ia-guarded-llm-actions",
         name: "LLM actions, audited",
         summary:

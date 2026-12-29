@@ -82,7 +82,7 @@ describe("BreadcrumbList", () => {
 describe("project pages", () => {
   it("exist for hero and silhouette cars only", () => {
     const ids = detailCars.map((c) => c.id);
-    expect(ids).toHaveLength(8);
+    expect(ids).toHaveLength(9);
     expect(ids).not.toContain("stealth");
     for (const car of cars.filter((c) => c.status !== "locked")) {
       expect(ids).toContain(car.id);
