@@ -366,6 +366,15 @@ body:has([data-fullscreen-overlay]) .sound-bar { display: none; }
   body:has(.world-screen) .console-options { top: 16px; right: 16px; }
   .driver-selector { margin-top: 0; width: 300px; }
 }
+/* From 760px tall the header is wide enough to let the driver card grow to its
+   content (324px for "UC Santa Cruz · B.S. Computer Science" on one line). At
+   300px that line wraps, the header grows 15px and ENTER slips under the deck
+   bar. The screen's width follows viewport height, so height is the gate:
+   measured, the title keeps a positive gap to the card at 760px and up (1px at
+   760, 9px at 768), and would overlap it at 744. */
+@media (min-width: 1024px) and (min-height: 760px) and (pointer: coarse) {
+  .driver-selector { width: max-content; min-width: 300px; max-width: 330px; }
+}
 @media (max-width: 1199px) {
   .garage-browser { grid-template-columns: 200px minmax(0, 1fr); }
   .garage-browser > aside { grid-column: 1 / -1; }
