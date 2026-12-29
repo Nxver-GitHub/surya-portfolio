@@ -20,6 +20,42 @@
         ],
         "createdAt": "2026-09-10T07:18:53.286Z",
         "reason": "The <img src=x onerror> string is the XSS attack payload this security test asserts is neutralized, not shipped UI"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#e56a19",
+        "files": [
+          "content/menu-books.ts"
+        ],
+        "createdAt": "2026-12-29T22:21:42.281Z",
+        "reason": "Menu Book cover colour taken from the 'jager' livery in content/liveries.ts; livery colour systems are sanctioned card/chip chrome (CLAUDE.md, Liveries), on main since PR #13"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#20356f",
+        "files": [
+          "content/menu-books.ts"
+        ],
+        "createdAt": "2026-12-29T22:21:42.316Z",
+        "reason": "Menu Book cover colour taken from the 'rothmans' livery in content/liveries.ts; livery colour systems are sanctioned card/chip chrome (CLAUDE.md, Liveries), on main since PR #13"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#6fcabb",
+        "files": [
+          "content/menu-books.ts"
+        ],
+        "createdAt": "2026-12-29T22:21:42.352Z",
+        "reason": "Menu Book cover colour taken from the 'leyton' livery in content/liveries.ts; livery colour systems are sanctioned card/chip chrome (CLAUDE.md, Liveries), on main since PR #13"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#d2222a",
+        "files": [
+          "content/menu-books.ts"
+        ],
+        "createdAt": "2026-12-29T22:21:42.388Z",
+        "reason": "Menu Book cover colour taken from the 'marlboro' livery in content/liveries.ts; livery colour systems are sanctioned card/chip chrome (CLAUDE.md, Liveries), on main since PR #13"
       }
     ]
   }
