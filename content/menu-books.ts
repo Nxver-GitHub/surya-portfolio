@@ -138,7 +138,7 @@ export const menuBooks: readonly MenuBook[] = [
     title: "Hackathon Grand Prix",
     audience: "For engineers judging how he builds under time pressure",
     blurb:
-      "Three podium hackathon builds set side by side — two 36-hour builds and a solo run on a live clock, three different problem spaces — with the mission cards that scored them.",
+      "Three podium hackathon results set side by side — two 36-hour builds and a solo run on a live clock, three different problem spaces — with the mission cards that scored them.",
     tasks: [
       {
         id: "tournament-tripweaver-car",
@@ -172,7 +172,7 @@ export const menuBooks: readonly MenuBook[] = [
         id: "tournament-bakeoff-mission",
         label: "Grid 3 result sheet",
         description:
-          "The Great Business Bake Off mission card: a solo run against 193 players, with an AI agent doing the analysis and Surya making the calls. 3rd place, $37,695.47 profit.",
+          "The Great Business Bake Off mission card: a solo run in a field of 193 players, with an AI agent doing the analysis and Surya making the calls. 3rd place, $37,695.47 profit.",
         target: { kind: "missions", missionId: "theory-bake-off-2026" },
       },
     ],

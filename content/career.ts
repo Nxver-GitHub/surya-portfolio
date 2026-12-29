@@ -400,7 +400,7 @@ export const seasons: readonly Season[] = [
             "Worked in Fable 5.2 in a clean Claude Code session with MotherDuck as the only MCP integration, using SQL and Python for the numbers, including 10,000 simulated demand scenarios run on his own CPU to compare bake quantities.",
           ],
           results:
-            "Finished 3rd overall with $37,695.47 in profit when scoring closed on day 289, and won $2,000 in OpenAI credits. The agent caught mistakes and revised earlier conclusions as new evidence appeared; when the data was incomplete, he made the call himself.",
+            "Finished 3rd overall with $37,695.47 in profit when scoring closed on day 289, and won $2,000 in OpenAI credits. He and the agent caught mistakes and revised earlier conclusions as new evidence appeared; when the data was incomplete, he made the call himself.",
         },
         carIds: ["big-back-bakery"],
         missionIds: ["theory-bake-off-2026"],
