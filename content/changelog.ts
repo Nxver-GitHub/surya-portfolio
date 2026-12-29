@@ -19,6 +19,9 @@ export const changelog: readonly ChangelogEntry[] = [
       "Career: the locked Season 3 entry is revealed as Citation, Summer 2026 – Present",
       "Ask the café terminal what Surya is working on: the Citation advert now says out now",
       "Online Lobby: open to Citation customers and partners, with a direct link to citation.so and a new intro-call booking page",
+      "Missions and Career: The Great Business Bake Off, 3rd place of 193 solo players",
+      "Garage: two new bays, Big Back Bakery and Exchangent",
+      "Driver Profile: the résumé is updated to December 2026",
     ],
   },
   {
