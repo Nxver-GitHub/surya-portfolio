@@ -97,6 +97,25 @@ export const missionPacks: readonly MissionPack[] = [
         careerEventSlug: "credence-ef-hackathon",
         logo: "/logos/ef.png",
       },
+      {
+        id: "theory-bake-off-2026",
+        name: "The Great Business Bake Off",
+        host: "Theory Ventures",
+        date: "Dec 2026",
+        objective:
+          "Take over a simulated bakery and answer timed business decisions while it keeps operating: prices, bake quantities, marketing offers, even a second-shop lease. Highest profit wins.",
+        constraints: [
+          "Solo players only: each inherited a bakery whose history lived in MotherDuck",
+          "Decisions arrived on a live clock, each with an imminent deadline",
+          "193 players in the field",
+        ],
+        outcome:
+          "3rd place overall of 193 solo players — $37,695.47 profit when scoring closed on day 289. Prize: $2,000 in OpenAI credits.",
+        stamp: "CLEARED",
+        carId: "big-back-bakery",
+        careerEventSlug: "bake-off-theory",
+        logo: "/logos/theory.png",
+      },
     ],
   },
 ];

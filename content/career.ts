@@ -383,6 +383,36 @@ export const seasons: readonly Season[] = [
         ],
       },
       {
+        slug: "bake-off-theory",
+        logo: "/logos/theory.png",
+        title: "Big Back Bakery at The Great Business Bake Off",
+        org: "Theory Ventures",
+        role: "Solo competitor",
+        dates: "Dec 2026",
+        result: "3rd place of 193 solo players — $37,695.47 profit",
+        lede:
+          "Surya Pugazhenthi placed 3rd overall of 193 solo players at Theory Ventures' Great Business Bake Off (Dec 2026) as a solo competitor, running his bakery, Big Back Bakery, as a two-person shop with an AI agent.",
+        story: {
+          problem:
+            "Every player inherited a simulated bakery and had to make timed business decisions, from prices and bake quantities to marketing offers and a second-shop lease, while it kept operating. The most profitable bakery won.",
+          actions: [
+            "Ran the bakery as a two-person shop: the agent investigated its sales, waste, price and staff records in MotherDuck, estimated the value of each option and stated its confidence; the final call was always his.",
+            "The night before, had the agent research poker-inspired risk management, game theory and Monte Carlo methods, then question him to refine a playbook.",
+            "Worked in Fable 5.2 in a clean Claude Code session with MotherDuck as the only MCP integration, using SQL and Python for the numbers, including 10,000 simulated demand scenarios run on his own CPU to compare bake quantities.",
+          ],
+          results:
+            "Finished 3rd overall with $37,695.47 in profit when scoring closed on day 289, and won $2,000 in OpenAI credits. He and the agent caught mistakes and revised earlier conclusions as new evidence appeared; when the data was incomplete, he made the call himself.",
+        },
+        carIds: ["big-back-bakery"],
+        missionIds: ["theory-bake-off-2026"],
+        links: [
+          {
+            label: "Theory Ventures write-up",
+            href: "https://theoryvc.com/blog-posts/still-riding-the-sugar-high-celebrating-the-winners-of-the-great-business-bake-off",
+          },
+        ],
+      },
+      {
         slug: "citation",
         title: "Citation",
         org: "Citation",

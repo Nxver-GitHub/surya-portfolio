@@ -218,4 +218,26 @@ describe("missions", () => {
       }
     }
   });
+
+  it("wires the Bake Off mission, car, career event and licence evidence together", async () => {
+    const { missionById } = await import("../content/missions");
+    const { carById } = await import("../content/cars");
+    const { licenses } = await import("../content/licenses");
+    const mission = missionById.get("theory-bake-off-2026");
+    const car = carById.get("big-back-bakery");
+    const found = findEvent("bake-off-theory");
+    expect(mission?.carId).toBe("big-back-bakery");
+    expect(mission?.careerEventSlug).toBe("bake-off-theory");
+    expect(car?.status).toBe("silhouette");
+    expect(car?.missionId).toBe("theory-bake-off-2026");
+    expect(car?.careerEventSlug).toBe("bake-off-theory");
+    expect(found?.event.carIds).toEqual(["big-back-bakery"]);
+    expect(found?.event.missionIds).toEqual(["theory-bake-off-2026"]);
+    const evidence = licenses
+      .flatMap((l) => l.tests)
+      .filter((t) => t.missionId === "theory-bake-off-2026");
+    expect(evidence).toHaveLength(1);
+    expect(evidence[0].carId).toBe("big-back-bakery");
+    expect(evidence[0].careerEventId).toBe("bake-off-theory");
+  });
 });

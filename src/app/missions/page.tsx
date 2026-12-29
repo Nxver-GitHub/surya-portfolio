@@ -21,7 +21,7 @@ const MISSIONS_LIVERY: LiveryId =
 export const metadata: Metadata = {
   title: "Missions — Surya Pugazhenthi",
   description:
-    "Hackathons and competitions: CruzHacks 2025, SlugAI Pitch Competition, Locus Agentic Payments, EF Marketing Agents — all podium finishes.",
+    "Hackathons and competitions: CruzHacks 2025, SlugAI Pitch Competition, Locus Agentic Payments, EF Marketing Agents, The Great Business Bake Off — all podium finishes.",
   alternates: pageAlternates("/missions"),
 };
 

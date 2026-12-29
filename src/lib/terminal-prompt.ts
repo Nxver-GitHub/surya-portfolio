@@ -44,16 +44,17 @@ export const OWNER_NAME = "Surya Pugazhenthi";
  * persona block plus this digest, so the whole system prompt stays comfortably
  * bounded. Truncation happens on entry boundaries — never mid-entry.
  *
- * Sized to fit ALL of today's content (~16.5k chars ≈ 4.5k tokens — cheap even
+ * Sized to fit ALL of today's content (~17.5k chars ≈ 4.8k tokens — cheap even
  * on free tiers) with headroom. A 6k cap silently dropped the whole CAREER block,
  * so the model answered career questions from scraps in other blocks and
  * guessed wrong about role tenure. Raised from 12k when the GTME block landed,
  * from 14k when the Cloudflare migration licence entry pushed the digest 20
- * characters past it, and from 16k when Citation launched and its block grew
- * from a poster line to the full public record: a silent drop of a whole block
- * is the failure mode this cap must never cause.
+ * characters past it, from 16k to 17k when the Bake Off entries pushed the
+ * GUIDED TOURS block past it, and again when Citation launched and its block
+ * grew from a poster line to the full public record: a silent drop of a whole
+ * block is the failure mode this cap must never cause.
  */
-export const DIGEST_CHAR_CAP = 18_000;
+export const DIGEST_CHAR_CAP = 19_000;
 
 /** Collapse whitespace so multi-line content copy serializes to one tidy line. */
 function oneLine(text: string): string {
