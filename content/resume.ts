@@ -26,8 +26,8 @@ export interface Resume {
 export const resume: Resume = {
   href: "/resume/Surya_Pugazhenthi_Resume.pdf",
   filename: "Surya_Pugazhenthi_Resume.pdf",
-  updated: "September 2026",
+  updated: "December 2026",
   summary:
-    "One-page general résumé: education, venture and product roles, hackathon builds, and the stack behind them.",
+    "One-page general résumé: education, founder, venture and product roles, agent and hackathon projects, and the stack behind them.",
   pages: 1,
 };

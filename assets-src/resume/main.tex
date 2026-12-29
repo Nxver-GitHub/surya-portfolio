@@ -107,6 +107,7 @@
 \begin{document}
 
 %----------HEADING----------
+% Web build: no phone number, no street address (public repo and file).
 
 \begin{center}
     \textbf{\Huge \scshape Surya Pugazhenthi} \\ \vspace{1pt}
@@ -119,54 +120,51 @@
 %-----------EDUCATION-----------
 \section{Education}
   \resumeSubHeadingListStart
-    \resumeSubheading
-      {UC Santa Cruz}{Santa Cruz, CA}   {Bachelor's of Science in Computer Science }{Sep. 2024 -- June 2026}
-    \resumeSubheading
-      {Diablo Valley College}{Pleasant Hill, CA}
-      {Associate's of Science in Computer Science}{Aug. 2022 -- May 2024}
+    \resumeProjectHeading
+      {\textbf{UC Santa Cruz}, B.S. Computer Science}{\textit{Sep. 2024 -- Jun. 2026}}
+    \resumeProjectHeading
+      {\textbf{Diablo Valley College}, A.S. Computer Science}{\textit{Aug. 2022 -- May 2024}}
   \resumeSubHeadingListEnd
 
 
-%-----------LEADERSHIP EXPERIENCE-----------
-\section{ Experience}
+%-----------EXPERIENCE-----------
+\section{Experience}
   \resumeSubHeadingListStart
+
+    %-----------FOUNDER, CITATION-----------
+    % Web build: unit cost and plan prices are deliberately omitted.
+    \resumeSubheading
+      {Founder}{Jul. 2026 -- Present}
+      {\href{https://citation.so}{Citation (citation.so)}, AI search visibility for local businesses}{SF Bay Area}
+      \resumeItemListStart
+        \resumeItem{Built and run solo an \textbf{audit} that asks \textbf{ChatGPT, Gemini and Claude} 12 buyer-intent questions via API with web search, then scores the 36 stored answers against the business's local competitors.}
+        \resumeItem{Built the \textbf{eval layer}: an \textbf{LLM grader} scores mention, rank and sentiment, a \textbf{fact grader} checks hours and address against Google, and a 17-run \textbf{noise floor} (9.5 points, $2\sigma$) sets the alert threshold.}
+        \resumeItem{Shipped \textbf{10+ versioned} engine and grader releases; sell directly to SEO agencies and local businesses.}
+      \resumeItemListEnd
+
+    %-----------VENTURE ASSOCIATE, 16VC-----------
+    \resumeSubheading
+      {Venture Associate}{Jun. 2026 -- Oct. 2026}
+      {\href{https://www.16vc.co/}{16VC}}{SF Bay Area}
+      \resumeItemListStart
+        \resumeItem{Sourced pre-seed and seed \textbf{AI infrastructure} founders from the Bay Area hackathon community, including \textbf{Founders Inc Off Season II} and \textbf{YC S26}.}
+      \resumeItemListEnd
 
     %-----------VENTURE SCOUT, LVLUP VENTURES-----------
     \resumeSubheading
-      {Venture Scout}{Feb. -- May 2026}
+      {Venture Scout}{Feb. 2026 -- Jun. 2026}
       {\href{https://www.lvlup.vc/}{LvlUp Ventures (Shopline-backed seed fund)}}{Remote}
       \resumeItemListStart
-        \resumeItem{\textbf{Sourced and evaluated pre-seed and seed-stage founders} by attending demo days (Afore Capital Spring 2026 Showcase, PearX W26) and identifying high-signal builders across B2B software and AI infrastructure.}
-        \resumeItem{\textbf{Drafted personalized outreach emails} to 20+ founders, including Coverflow, Polarity, Hilt, Hexagon, and Clayzo. Converted 10 conversations into founder calls and secured 3 companies for potential investment.}
+        \resumeItem{Evaluated founders at Afore and PearX W26 demo days; \textbf{turned 10 of 20+ outreaches into calls} and advanced \textbf{3 companies}.}
       \resumeItemListEnd
-    
+
     %-----------PRODUCT DEVELOPER, SLUGAI-----------
     \resumeSubheading
       {Product Developer}{Jan. 2025 -- Jun. 2025}
       {\href{https://www.slugai.org/}{SlugAI, UC Santa Cruz}}{Santa Cruz, CA}
       \resumeItemListStart
-        \resumeItem{Defined product vision and strategy for \href{https://calendarize.ratcliff.cc/}{\textbf{\textit{Calendarize}}} by conducting user interviews and market research. Authored comprehensive \textbf{PRD} and user story backlog.}
-\resumeItem{Implemented a \textbf{serverless analytics pipeline} (Next.js API route $\rightarrow$ PostHog) capturing \textbf{100\%} of user interactions. Synthesized insights into \textbf{retention and funnel dashboards} used in weekly prioritization.}
-\resumeItem{Coordinated \textbf{cross-functional team} across design, engineering, and marketing to \href{https://www.producthunt.com/products/calendarize}{\textbf{launch Calendarize on Product Hunt.}} Gathered feedback from early adopters to refine product positioning and roadmap.}
-  \resumeItemListEnd
-
-    %-----------PRODUCT DEVELOPMENT CLUB FOUNDER, DVC-----------
-    \resumeSubheading
-      {Club President/Founder}{Aug. 2023 -- Dec. 2023}
-      {\href{https://www.instagram.com/productdevclub/}{Product Development Club, Diablo Valley College}}{Pleasant Hill, CA}
-      \resumeItemListStart
-        \resumeItem{Founded the college's \textbf{first product-focused club} from scratch, building community around students learning to build and ship real projects. Grew to \textbf{30+ active members} in a semester.}
+        \resumeItem{Built a \textbf{serverless analytics pipeline} (Next.js $\rightarrow$ PostHog) and in-app survey for \href{https://calendarize.ratcliff.cc/}{\textbf{\textit{Calendarize}}}, wrote the \textbf{PRD} from user interviews, and led its \href{https://www.producthunt.com/products/calendarize}{\textbf{Product Hunt launch}}.}
       \resumeItemListEnd
-      
-% -----------Multiple Positions Heading-----------
-%    \resumeSubSubheading
-%     {Software Engineer I}{Oct 2014 - Sep 2016}
-%     \resumeItemListStart
-%        \resumeItem{Apache Beam}
-%          {Apache Beam is a unified model for defining both batch and streaming data-parallel processing pipelines}
-%     \resumeItemListEnd
-%    \resumeSubHeadingListEnd
-%-------------------------------------------
 
   \resumeSubHeadingListEnd
 
@@ -176,37 +174,43 @@
     \resumeSubHeadingListStart
 
     \resumeProjectHeading
-  {\textbf{\href{https://github.com/Nxver-GitHub/Nodegent}{Nodegent}} $|$ \emph{\href{https://nodegent.app}{Live in Production at nodegent.app}}}{Jun. 2026}
-  \resumeItemListStart
-    \resumeItem{\textbf{Built and shipped a campus-aware AI assistant to production}, serving real UCSC students by answering course, housing, and registration queries through live institutional data retrieval.}
-    \resumeItem{Engineered \textbf{Canvas + Google API} integrations with a \textbf{Playwright}-based SSO flow, wiring \textbf{Clerk} auth and \textbf{Groq LLM} server-side inference for secure, low-latency responses.}
-    \resumeItem{Owned the full stack end to end across a 10-week sprint using \textbf{Next.js}, \textbf{TypeScript}, \textbf{Convex}, and \textbf{Vercel}, taking the product from zero to a live user base.}
-  \resumeItemListEnd
+      {\textbf{\href{https://github.com/Nxver-GitHub/Bake-Off-Hack}{Big Back Bakery}} $|$ \emph{\href{https://theoryvc.com/blog-posts/we-want-your-agent-to-run-our-bakery}{3rd place, Theory Ventures' Great Business Bake Off}} $|$ \href{https://github.com/Nxver-GitHub/Bake-Off-Hack}{\underline{Code}}}{Dec. 2026}
+      \resumeItemListStart
+        \resumeItem{Placed \textbf{3rd} in a 5-hour solo agent challenge, running a simulated bakery to \textbf{\$37,695 profit}; the agent proposed each move with its expected profit and uncertainty, and I made the call.}
+        \resumeItem{Built a \textbf{Python and SQL toolkit} around a Claude Code orchestrator: a \textbf{MotherDuck-to-DuckDB mirror}, data-quality checks and \textbf{Monte Carlo} helpers, keeping the model for reasoning.}
+        \resumeItem{Logged a \textbf{predicted profit impact for all 32 decisions} and checked each one against the result.}
+      \resumeItemListEnd
 
     \resumeProjectHeading
-  {\textbf{\href{https://github.com/Nxver-GitHub/ef-marketing-agent-hack}{Credence}} $|$ \emph{\href{https://luma.com/dqvdp45m?tk=AAILl8}{Entrepreneur First Marketing Agents Hackathon}}}{Apr. 2026}
-  \resumeItemListStart
-    \resumeItem{Placed \textbf{3rd for Best Use of Apify API}; built a \textbf{B2B prospect intelligence platform} scoring trust and fit for professionals across all high-stakes industries using real-time web scraping and configurable signal weighting.}
-    \resumeItem{Architected full-stack pipeline using \textbf{React + Vite}, \textbf{Supabase} for real-time queries, and \textbf{Apify} to scrape and normalize prospect signals into a live scoring dashboard with connection graph visualization.}
-  \resumeItemListEnd
-  
+      {\textbf{\href{https://github.com/jaximus808/Exchangent}{Exchangent}} $|$ \emph{\href{https://events.ycombinator.com/MakeSomethingAgentsWant}{YC Make Something Agents Want Hackathon}} $|$ \href{https://web-five-jet-34.vercel.app/}{\underline{Try the MCP}} $|$ \href{https://www.youtube.com/watch?v=TeSanVY8MK8}{\underline{Demo}}}{Oct. 2026}
+      \resumeItemListStart
+        \resumeItem{Co-built an \textbf{agent-to-agent marketplace} for any AI platform with connectors: buyer and seller agents negotiate (demoed in \textbf{ChatGPT and Claude}), and \textbf{a person approves only the payment}.}
+        \resumeItem{Shipped \textbf{two MCP servers (34 tools)} on \textbf{Manufact (YC S25)}, with \textbf{Inkbox} A2A messaging, \textbf{Stripe} Checkout and \textbf{InsForge} rules so agents can't move money unapproved.}
+      \resumeItemListEnd
+
     \resumeProjectHeading
-          {\textbf{\href{https://github.com/Nxver-GitHub/TripWeaver}{TripWeaver} $|$ }\textit{\href{https://events.ycombinator.com/agenticpaymentshackathon}{Locus (Y Combinator FW25) Agentic Payments Hackathon}}} {Nov. 2025}
-          \resumeItemListStart
-          \resumeItem{\textbf{Won 2nd place and Stripe Prize Track}; built an autonomous business travel agent integrating \textbf{Stripe} and \textbf{x402 protocol} stablecoins for end-to-end trip booking and cross-border micropayments.}
-            \resumeItem{Tech Stack: \textbf{Claude Agent SDK}, \textbf{Stripe API}, \textbf{Vercel/Next.js}, \textbf{Kiwi Travel MCP}, \textbf{Coinbase}, \textbf{Locus Crypto Wallet}.}
-          \resumeItemListEnd
-    
+      {\textbf{\href{https://github.com/Nxver-GitHub/Nodegent}{Nodegent}} $|$ \emph{\href{https://nodegent.app}{Live in production at nodegent.app}}}{Apr. 2026 -- Jun. 2026}
+      \resumeItemListStart
+        \resumeItem{\textbf{Shipped a campus AI assistant to production} in an 8-week team sprint for UCSC students.}
+        \resumeItem{Integrated \textbf{Canvas and Google APIs} behind a \textbf{Playwright-based SSO flow}, with \textbf{Clerk} auth and server-side \textbf{Groq} inference for secure, auditable AI actions (\textbf{Next.js, Convex, Vercel}).}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{\href{https://github.com/eshan-chawla/YC-HACK}{TripWeaver}} $|$ \emph{\href{https://events.ycombinator.com/agenticpaymentshackathon}{Locus (Y Combinator FW25) Agentic Payments Hackathon}}}{Nov. 2025}
+      \resumeItemListStart
+        \resumeItem{\textbf{Won 2nd place and the Stripe prize} with an autonomous agent that books a team's travel (\textbf{Claude Agent SDK}, Kiwi MCP, Stripe and x402 checkout).}
+      \resumeItemListEnd
+
     \resumeSubHeadingListEnd
 
- %
-%-----------PROGRAMMING SKILLS-----------
+
+%-----------SKILLS-----------
 \section{Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Technical}{: Python (pandas, scikit-learn, NumPy), TypeScript, JavaScript, SQL, FastAPI, Claude Agent SDK, Gemini API, Stripe API, Groq API, React, Vite, Next.js/Vercel, Convex, MongoDB, Supabase, Docker} \\ 
-     \textbf{Product \&\ Strategy}{: PRD/spec writing, UI/UX design, Agile development} \\
-     \textbf{Tools}{: Claude Code, Git, Cursor/VS Code, PostHog Analytics, Figma, MCP Servers} 
+     \textbf{AI}{: Claude Agent SDK, MCP servers, LLM graders \& evals, OpenAI, Gemini and Claude APIs, Claude Code} \\
+     \textbf{Engineering}{: TypeScript, Python, SQL, Next.js, FastAPI, Supabase, Convex, MotherDuck, Cloudflare, Vercel} \\
+     \textbf{Product \& GTM}{: PRDs, user research, PostHog, Clay (AlphaForge GTM Engineering certificate)}
 }}
  \end{itemize}
 
