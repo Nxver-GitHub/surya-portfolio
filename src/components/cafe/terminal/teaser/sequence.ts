@@ -13,7 +13,7 @@
  * The order is deliberately the POSTER READ TOP TO BOTTOM: positioning lines,
  * lockup, car, status caption, platform badge, URL. The artwork was already a
  * storyboard. The caption beat reads content/citation.ts's status ("OUT NOW."
- * since the 2026-12 launch), so the advert and the terminal's status line can
+ * since the 2026-12 site update), so the advert and the terminal's status line can
  * never disagree.
  *
  * BEATS 1–6 CARRY NO IMAGES. That is not an accident to be optimised away: it

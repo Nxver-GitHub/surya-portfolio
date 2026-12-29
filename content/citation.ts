@@ -77,7 +77,7 @@ export const citation = {
    * final held frame. */
   poster: {
     src: "/terminal/citation/poster.webp",
-    alt: "Citation teaser poster — a car under a silver cover beneath the Citation wordmark, captioned 'coming soon'",
+    alt: "Citation's original pre-launch teaser poster — a car under a silver cover beneath the Citation wordmark, captioned 'coming soon'",
   },
   /**
    * Individual elements cut out of the poster for the takeover cinematic's

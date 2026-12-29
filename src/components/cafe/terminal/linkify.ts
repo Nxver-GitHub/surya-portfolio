@@ -41,7 +41,7 @@ const INTERNAL_ROOTS = [
  * Every exact external href that may become a link: the join controls from
  * content/lobby.ts, plus the owner's own Citation URL.
  *
- * Since the 2026-12 launch, citation.so is also a Lobby join control, so it
+ * Since the 2026-12 site update, citation.so is also a Lobby join control, so it
  * arrives through `joinControlHrefs()` too. It stays listed here explicitly so
  * the terminal's Citation answer keeps its clickable link even if the Lobby
  * control is ever removed; the Set drops the duplicate. This stays an

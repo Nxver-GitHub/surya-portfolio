@@ -8,8 +8,8 @@
  *
  * The headline names the owner's own company: "Founder, Citation". This
  * supersedes the earlier rule (2026-10) that the headline stay a durable,
- * employer-free "Product Builder"; the owner lifted it on 2026-12-28 when
- * Citation launched. Citation's name and URL come from content/citation.ts,
+ * employer-free "Product Builder"; the owner lifted it on 2026-12-28, with
+ * Citation live. Citation's name and URL come from content/citation.ts,
  * the record that bounds what the site may say about it.
  */
 import { citation } from "../../content/citation";

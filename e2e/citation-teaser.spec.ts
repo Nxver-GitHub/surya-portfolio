@@ -64,7 +64,7 @@ test.describe("citation teaser", () => {
     await expect(link).toHaveAttribute("href", "https://citation.so");
 
     // The card's <img> is decorative; its description lives on the zoom button.
-    await expect(output.getByRole("button", { name: /Enlarge image: Citation teaser poster/ })).toBeVisible();
+    await expect(output.getByRole("button", { name: /Enlarge image: Citation's original pre-launch teaser poster/ })).toBeVisible();
     const poster = output.locator('img[src*="/terminal/citation/poster.webp"]');
     await expect
       .poll(() => poster.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))

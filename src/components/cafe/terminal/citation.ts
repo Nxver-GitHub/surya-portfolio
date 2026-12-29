@@ -105,6 +105,9 @@ export function makeCitationPosterLine(): TerminalLine {
 export function makeCitationLines(): TerminalLine[] {
   return [
     makeCitationPosterLine(),
+    // The artwork predates launch and still carries its teaser caption, so say
+    // so in the log rather than let it contradict the status line below.
+    makeLine("system", "Poster: the original pre-launch teaser."),
     makeLine("reply", `${citation.name.toUpperCase()} — ${citation.tagline}.`),
     makeLine("reply", citation.summary),
     makeLine("system", `Status: ${citation.status}.  ${citation.href}`),

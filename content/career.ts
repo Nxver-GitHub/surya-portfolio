@@ -396,7 +396,7 @@ export const seasons: readonly Season[] = [
           actions: [
             "Started Citation over the summer as a side project that turned into a business, built on one premise: help local businesses get discovered through AI agents. He runs it solo and bootstrapped.",
             "Built the grade: 12 questions asked of three AI engines, with the 36 stored real answers turned into one grade against the business's local rivals.",
-            "Made the first grade free, about two minutes and no sign-up, with a paid plan that re-measures weekly, emails when the grade drops or a rival passes, and flags AI getting hours, address or phone wrong, plus a done-for-you service that makes the fixes.",
+            "Made the first grade free, about two minutes and no sign-up, with a paid plan that re-measures weekly, emails when the grade drops or a rival passes, and watches for AI getting hours, address or phone wrong, plus a done-for-you service that makes the fixes.",
           ],
           results:
             "Live at citation.so and taking customers: the scout who spent the season meeting founders is now one.",
