@@ -107,9 +107,12 @@ export const joinControls: readonly JoinControl[] = [
     label: "Email",
   },
   {
+    // The channel id is historical: the booking page moved from Calendly to
+    // the owner's personal Cal.com profile in 2026-12. Citation inquiries go
+    // through the `citation` control, not this one.
     channel: "calendly",
     label: "a call",
-    href: "https://calendly.com/suryaoncall/surya-s-vc-scout-office-hours",
+    href: "https://cal.com/surya-pugazhenthi/intro-call-with-surya",
   },
   {
     channel: "citation",

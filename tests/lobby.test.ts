@@ -13,7 +13,7 @@ import { findEvent } from "../content/career";
 const EXPECTED_JOIN_HREFS: Record<string, string | undefined> = {
   email: undefined,
   resume: "/resume/Surya_Pugazhenthi_Resume.pdf",
-  calendly: "https://calendly.com/suryaoncall/surya-s-vc-scout-office-hours",
+  calendly: "https://cal.com/surya-pugazhenthi/intro-call-with-surya",
   citation: "https://citation.so",
   github: "https://github.com/Nxver-GitHub",
   linkedin: "https://www.linkedin.com/in/surya-pugazhenthi",

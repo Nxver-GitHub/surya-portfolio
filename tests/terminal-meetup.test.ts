@@ -42,7 +42,7 @@ describe("meetup — booking lines", () => {
   it("sources the booking URL from lobby content (single source)", () => {
     const calendly = joinControls.find((c) => c.channel === "calendly");
     expect(BOOKING_URL).toBe(calendly?.href);
-    expect(BOOKING_URL.startsWith("https://calendly.com/")).toBe(true);
+    expect(BOOKING_URL.startsWith("https://cal.com/")).toBe(true);
   });
 
   it("emits a header line plus the URL line", () => {
