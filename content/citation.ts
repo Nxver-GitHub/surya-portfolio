@@ -18,10 +18,11 @@
  *
  * DISCLOSURE BOUNDARY — read before adding a field. The record holds only
  * what is publicly stated: the name and URL, the poster's positioning lines,
- * the owner's own public one-line description, and how the product works as
- * citation.so's public homepage describes it. Do NOT add the tech stack,
- * customer names or counts, revenue or traction, funding, prices, the team,
- * or the roadmap — the model is instructed to refuse anything not in this
+ * the owner's own public one-line description and founding account (a solo,
+ * bootstrapped founder), and how the product works as citation.so's public
+ * homepage describes it. Do NOT add the tech stack, customer names or
+ * counts, revenue or traction, prices, the roadmap, or anything about team
+ * or funding beyond that one founding line — the model is instructed to refuse anything not in this
  * file, and widening this file silently widens what the terminal will tell
  * strangers.
  *
@@ -54,6 +55,11 @@ export const citation = {
     "the next evolution of digital presence for the physical world",
   /** What it is, in one plain sentence — the owner's own public description. */
   summary: "Citation helps local businesses get discovered through AI agents.",
+  /** How it started and who runs it — the owner's own public account
+   * (Theory Ventures blog, Dec 2026). This is the whole of what is public
+   * about team and funding. */
+  founding:
+    "It started in summer 2026 as a side project that turned into a business. Surya runs it solo and bootstrapped.",
   /** How it works, restated from citation.so's public homepage. One fact per
    * line so each can be quoted on its own. */
   howItWorks: [

@@ -232,9 +232,10 @@ function companyBlock(): string {
     `- ${citation.name} — "${citation.tagline}". Positioning: ${citation.positioning}.`,
     `- What it is: ${citation.summary}`,
     `- How it works: ${citation.howItWorks.join(" ")}`,
+    `- How it started: ${citation.founding}`,
     `- Status: ${citation.status}, live and taking customers. Link: ${citation.href}`,
     `- He is its founder (Summer 2026 – Present, see CAREER). "Project Silhouette", the locked placeholder the career timeline showed before the reveal, was this same company.`,
-    `- NOTHING else about ${citation.name} is public. If asked about its stack, customer names or counts, revenue or traction, funding, paid-plan prices, team, or roadmap, say that is not public and point to ${citation.href}. Never speculate, infer, or connect it to his other work.`,
+    `- NOTHING else about ${citation.name} is public. If asked about its stack, customer names or counts, revenue or traction, paid-plan prices, roadmap, or anything about team or funding beyond the line above, say that is not public and point to ${citation.href}. Never speculate, infer, or connect it to his other work.`,
   ].join("\n");
 }
 

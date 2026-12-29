@@ -148,7 +148,7 @@ describe("terminal prompt — Citation disclosure boundary", () => {
     expect(block).toContain("live and taking customers");
     expect(block).toContain(`Status: ${citation.status}`);
     expect(citation.status).toBe("out now");
-    for (const fact of [citation.name, citation.tagline, citation.positioning, citation.summary, citation.href]) {
+    for (const fact of [citation.name, citation.tagline, citation.positioning, citation.summary, citation.founding, citation.href]) {
       expect(block, fact).toContain(fact);
     }
     for (const line of citation.howItWorks) {
@@ -191,7 +191,9 @@ describe("terminal prompt — Citation disclosure boundary", () => {
 describe("content/citation.ts — the public record", () => {
   it("states no sealed detail class", () => {
     const text = JSON.stringify(citation).toLowerCase();
-    for (const sealed of ["funding", "raised", "revenue", "investor", "bootstrapped", "solo", "$", "pricing", "per month", "customers"]) {
+    // "solo" and "bootstrapped" are deliberately NOT sealed: the owner cleared
+    // the founding line (his own published account) on 2026-12-28.
+    for (const sealed of ["funding", "raised", "revenue", "investor", "$", "pricing", "per month", "customers"]) {
       expect(text, sealed).not.toContain(sealed);
     }
   });
