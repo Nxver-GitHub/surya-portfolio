@@ -3,7 +3,7 @@
  * portrait (portrait.ts) and café-origin (cafeOrigin.ts) seams.
  *
  * When the visitor asks to meet / book a call / grab coffee / attend office
- * hours, the log instantly shows a clickable Calendly line (the URL is
+ * hours, the log instantly shows a clickable booking line (the URL is
  * allowlisted by linkify.ts because it lives in content/lobby.ts
  * joinControls). The question still goes to the model, which also knows the
  * link via the contact block in the system prompt — the instant line just
@@ -13,7 +13,7 @@
 import { joinControls } from "../../../../content/lobby";
 import { makeLine, type TerminalLine } from "./terminalLines";
 
-/** The Calendly booking URL, sourced from lobby content (single source). */
+/** The booking-page URL, sourced from lobby content (single source). */
 export const BOOKING_URL =
   joinControls.find((c) => c.channel === "calendly")?.href ?? "";
 

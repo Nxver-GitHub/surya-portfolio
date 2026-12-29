@@ -37,7 +37,7 @@ describe("terminal-prompt — GTME block", () => {
   it("keeps every other block intact alongside it (no silent drops)", () => {
     for (const heading of [
       "THE CAFE ITSELF",
-      "UPCOMING",
+      "HIS COMPANY",
       "CONTACT",
       "CAREER",
       "PROJECTS:",

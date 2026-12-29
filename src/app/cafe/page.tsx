@@ -10,7 +10,7 @@ import { pageAlternates } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "GT Café — Surya Pugazhenthi",
   description:
-    "Curated reading paths through Surya Pugazhenthi's portfolio: guided journeys for founders, VCs, and hiring managers, each linking to the projects, competitions, roles, and photography that matter most for them.",
+    "Curated reading paths through Surya Pugazhenthi's portfolio: guided journeys for founders, VCs, and engineers, each linking to the projects, competitions, roles, and photography that matter most for them.",
   alternates: pageAlternates("/cafe"),
 };
 
@@ -27,7 +27,7 @@ export default function CafePage() {
           <GtTitle kicker="Menu books">GT Café</GtTitle>
           <p className="mt-3 max-w-[52ch] text-base text-ink leading-snug">
             Pull up a chair. Each Menu Book is a short reading path built for a
-            specific guest — founders, VCs, hiring managers — pointing you at
+            specific guest — founders, VCs, engineers — pointing you at
             the work worth seeing first.
           </p>
           <CafeOriginNote />

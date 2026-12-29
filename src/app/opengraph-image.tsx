@@ -1,9 +1,9 @@
 import { ImageResponse } from "next/og";
+import { PERSON_HEADLINE, SITE_TITLE } from "@/lib/identity";
 import { loadOgFonts } from "@/lib/og-fonts";
 import { OG_SIZE, OgCard } from "@/lib/og-template";
 
-export const alt =
-  "Surya Pugazhenthi — Product Builder, CS Alum @ UCSC";
+export const alt = SITE_TITLE;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -13,7 +13,7 @@ export default async function Image() {
     (
       <OgCard
         title="SURYA PUGAZHENTHI"
-        tagline="Product Builder · CS Alum @ UCSC"
+        tagline={PERSON_HEADLINE}
       />
     ),
     { ...OG_SIZE, fonts },

@@ -5,6 +5,7 @@ import {
   FRAMES,
   POSITIONING_LINES,
   REDUCED_FRAMES,
+  STATUS_LINE,
   TEASER_ANNOUNCEMENT,
   preloadWindowMs,
   totalDuration,
@@ -48,7 +49,15 @@ describe("teaser sequence — shape", () => {
     for (const line of POSITIONING_LINES) {
       expect(lines).toContain(line);
     }
-    expect(lines).toContain("COMING SOON.");
+  });
+
+  it("signs off with Citation's live status, never the pre-launch caption", () => {
+    const lines = FRAMES.flatMap((e) =>
+      e.frame.kind === "line" ? [e.frame.text] : [],
+    );
+    expect(STATUS_LINE).toBe("OUT NOW.");
+    expect(lines).toContain(STATUS_LINE);
+    expect(lines).not.toContain("COMING SOON.");
   });
 
   it("only fires the two cinematic cues, on their own beats", () => {
@@ -109,6 +118,8 @@ describe("teaser sequence — announcement", () => {
     expect(TEASER_ANNOUNCEMENT).toContain(citation.name);
     expect(TEASER_ANNOUNCEMENT).toContain(citation.tagline);
     expect(TEASER_ANNOUNCEMENT).toContain("citation.so");
+    expect(TEASER_ANNOUNCEMENT).toContain("Out now.");
+    expect(TEASER_ANNOUNCEMENT).not.toMatch(/coming soon/i);
   });
 
   it("is a single sentence group, not a beat list", () => {

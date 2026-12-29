@@ -260,6 +260,28 @@ test.describe("mobile focused regressions", () => {
     });
   });
 
+  // An iPad in Safari loses ~75px to the browser's own bars, so a landscape
+  // 1180×820 screen is a ~746px-tall viewport. Below 760px the driver card
+  // cannot widen, its school line wraps, and the header must not grow with it:
+  // every pixel the header gains pushes the map and ENTER further down.
+  test.describe("iPad landscape inside Safari's chrome", () => {
+    test.use({ viewport: { width: 1180, height: 746 }, isMobile: true, hasTouch: true });
+
+    test("the header keeps its 122px with a two-line school line", async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== "ipad-mini", "one tablet project is enough");
+      await page.goto("/");
+      await expectRendered(page);
+      await settle(page);
+      const header = await page.locator(".world-header").boundingBox();
+      const card = await page.locator(".driver-selector").boundingBox();
+      const title = await page.locator(".world-header .gt-title").boundingBox();
+      expect(header!.height, "header height").toBeLessThanOrEqual(122);
+      expect(card!.y, "driver card top on screen").toBeGreaterThanOrEqual(0);
+      expect(card!.x - (title!.x + title!.width), "gap between title and card").toBeGreaterThan(0);
+      expect(await horizontalOverflow(page), "page overflow (px)").toBe(0);
+    });
+  });
+
   test("Scapes opens on Cars, and the map counts every pavilion open", async ({ page }) => {
     await page.goto("/scapes");
     await expectRendered(page);

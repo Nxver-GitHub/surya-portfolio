@@ -55,14 +55,16 @@ test.describe("citation teaser", () => {
     await dismissTakeover(page);
 
     await expect(output).toContainText("CITATION — improving geo for the physical world.");
-    await expect(output).toContainText(/Status: coming soon\./);
+    await expect(output).toContainText("Citation helps local businesses get discovered through AI agents.");
+    await expect(output).toContainText(/Status: out now\./);
+    await expect(output).not.toContainText(/coming soon/i);
     await expect(output).not.toContainText(/proximize/i);
 
     const link = output.getByRole("link", { name: /citation\.so/ });
     await expect(link).toHaveAttribute("href", "https://citation.so");
 
     // The card's <img> is decorative; its description lives on the zoom button.
-    await expect(output.getByRole("button", { name: /Enlarge image: Citation teaser poster/ })).toBeVisible();
+    await expect(output.getByRole("button", { name: /Enlarge image: Citation's original pre-launch teaser poster/ })).toBeVisible();
     const poster = output.locator('img[src*="/terminal/citation/poster.webp"]');
     await expect
       .poll(() => poster.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))

@@ -44,8 +44,12 @@ describe("terminal prompt — facts digest", () => {
     );
   });
 
+  it("marks the founder role at Citation as current", () => {
+    expect(digest).toContain("Founder; Summer 2026 – Present [CURRENT — ongoing role].");
+  });
+
   it("emits the CURRENT marker for a Present-dated role", () => {
-    // No real stint is running today, so drive the positive path directly.
+    // Drive the positive and negative paths directly, independent of content.
     const [first] = seasons;
     const [event] = first.events;
     const block = careerBlock([
@@ -138,35 +142,59 @@ describe("terminal prompt — full system prompt", () => {
 
 describe("terminal prompt — Citation disclosure boundary", () => {
   const digest = buildFactsDigest();
+  const block = digest.split("\n\n").find((b) => b.startsWith("HIS COMPANY")) ?? "";
 
-  it("tells the model the public facts", () => {
-    expect(digest).toContain(citation.name);
-    expect(digest).toContain(citation.tagline);
-    expect(digest).toContain(citation.href);
+  it("tells the model Citation is live, with the whole public record", () => {
+    expect(block).toContain("live and taking customers");
+    expect(block).toContain(`Status: ${citation.status}`);
+    expect(citation.status).toBe("out now");
+    for (const fact of [citation.name, citation.tagline, citation.positioning, citation.summary, citation.founding, citation.href]) {
+      expect(block, fact).toContain(fact);
+    }
+    for (const line of citation.howItWorks) {
+      expect(block, line).toContain(line);
+    }
   });
 
-  it("survives an aggressively small cap", () => {
+  it("no longer calls it upcoming or pre-launch", () => {
+    expect(digest).not.toMatch(/UPCOMING|pre-launch|not yet launched|coming soon|under the cover/i);
+  });
+
+  it("survives a small cap, packed right after the café origin", () => {
     // Ordered early on purpose: if a future content addition pushes this block
     // out of the digest, the terminal silently regresses to "not on file" one
     // turn after running an advert for it.
-    expect(buildFactsDigest(1_500)).toContain(citation.name);
+    const small = buildFactsDigest(2_000);
+    expect(small).toContain("HIS COMPANY");
+    expect(small).toContain(citation.summary);
   });
 
-  it("instructs the model to refuse everything else in character", () => {
-    const lower = digest.toLowerCase();
+  it("instructs the model to refuse everything outside the record", () => {
+    const lower = block.toLowerCase();
     expect(lower).toContain("nothing else about");
-    expect(lower).toContain("under the cover");
+    expect(lower).toContain("not public");
     expect(lower).toContain("never speculate");
   });
 
   it("names the specific detail classes that stay sealed", () => {
-    const lower = digest.toLowerCase();
-    for (const sealed of ["stack", "funding", "timing", "team", "customers"]) {
+    const lower = block.toLowerCase();
+    for (const sealed of ["stack", "customer names or counts", "revenue", "funding", "prices", "team", "roadmap"]) {
       expect(lower, sealed).toContain(sealed);
     }
   });
 
   it("links Project Silhouette to it so the two never contradict", () => {
-    expect(digest).toContain("Project Silhouette");
+    expect(block).toContain("Project Silhouette");
+  });
+});
+
+describe("content/citation.ts — the public record", () => {
+  it("states no sealed detail class", () => {
+    const text = JSON.stringify(citation).toLowerCase();
+    // "solo" and "bootstrapped" are deliberately NOT sealed: the owner cleared
+    // the founding line (his own published account) on 2026-12-28.
+    for (const sealed of ["funding", "raised", "revenue", "investor", "$", "pricing", "per month", "customers"]) {
+      expect(text, sealed).not.toContain(sealed);
+    }
   });
 });

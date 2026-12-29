@@ -2,10 +2,10 @@
  * GT Café content: "Menu Books" — curated visitor journeys.
  *
  * Each book is a short reading path for a specific audience (founders, VCs,
- * hiring managers). A book's tasks each point at ONE real destination
- * elsewhere in the site via a typed, id-grounded link target. Those ids MUST
- * resolve against the real content files — the menu-books.test.ts suite fails
- * the build otherwise:
+ * engineers, anyone short on time). A book's tasks each point at ONE real
+ * destination elsewhere in the site via a typed, id-grounded link target.
+ * Those ids MUST resolve against the real content files — the
+ * menu-books.test.ts suite fails the build otherwise:
  *   - kind "career"   → eventSlug   in content/career.ts   (findEvent)
  *   - kind "garage"   → carId       in content/cars.ts      (carById)
  *   - kind "missions" → missionId?  in content/missions.ts  (missionById)
@@ -250,12 +250,12 @@ export const menuBooks: readonly MenuBook[] = [
     cover: { color: "#6fcabb", glyph: "OC", label: "OFF THE CLOCK" },
   },
 
-  /* ── Misc: the fast start — one lap for a busy hiring manager ───────── */
+  /* ── Misc: the fast start — one lap for a busy visitor ──────────────── */
   {
     id: "recruiter-misc",
     type: "misc",
     title: "The Quick Lap",
-    audience: "For hiring managers short on time",
+    audience: "For anyone short on time",
     blurb:
       "One lap of the essentials: the one-page résumé, the flagship shipped product, and the license board that maps skills to proof.",
     tasks: [
