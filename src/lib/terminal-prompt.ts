@@ -44,15 +44,16 @@ export const OWNER_NAME = "Surya Pugazhenthi";
  * persona block plus this digest, so the whole system prompt stays comfortably
  * bounded. Truncation happens on entry boundaries — never mid-entry.
  *
- * Sized to fit ALL of today's content (~14k chars ≈ 4k tokens — cheap even on
- * free tiers) with headroom. A 6k cap silently dropped the whole CAREER block,
+ * Sized to fit ALL of today's content (~16.5k chars ≈ 4.5k tokens — cheap even
+ * on free tiers) with headroom. A 6k cap silently dropped the whole CAREER block,
  * so the model answered career questions from scraps in other blocks and
  * guessed wrong about role tenure. Raised from 12k when the GTME block landed,
- * and from 14k when the Cloudflare migration licence entry pushed the digest 20
- * characters past it: a silent drop of a whole block is the failure mode this
- * cap must never cause.
+ * from 14k when the Cloudflare migration licence entry pushed the digest 20
+ * characters past it, and from 16k when Citation launched and its block grew
+ * from a poster line to the full public record: a silent drop of a whole block
+ * is the failure mode this cap must never cause.
  */
-export const DIGEST_CHAR_CAP = 16_000;
+export const DIGEST_CHAR_CAP = 18_000;
 
 /** Collapse whitespace so multi-line content copy serializes to one tidy line. */
 function oneLine(text: string): string {
@@ -209,27 +210,31 @@ function cafeOriginBlock(): string {
 }
 
 /**
- * The one pre-launch venture the terminal may acknowledge, and the hard limit
- * on what it may say about it.
+ * The owner's company — live and taking customers — and the hard limit on
+ * what the terminal may say about it.
  *
- * The teaser answer itself is built CLIENT-side (terminal/citation.ts) and
- * normally never reaches the model at all. This block exists for the turn
- * AFTER that — "ok, so what does Citation actually do?" — where without it
- * the model would fall back on "I don't have that on file", which reads as a
- * malfunction moments after the site ran an advert for it. The refusal has to
- * sound like a choice, not a gap.
+ * The "what is Surya working on?" answer itself is built CLIENT-side
+ * (terminal/citation.ts) and normally never reaches the model at all. This
+ * block exists for the turn AFTER that — "ok, so what does Citation actually
+ * do?" — and for any question that names Citation without tripping the
+ * matcher. Without it the model would fall back on "I don't have that on
+ * file", which reads as a malfunction moments after the site ran an advert for
+ * it. The refusal of everything outside the record has to sound like a
+ * choice, not a gap.
  *
- * Every fact here comes from content/citation.ts, which is capped to exactly
- * what is printed on the public poster. Ordered early so no future cap drops
- * it. See the disclosure note in that file before adding anything.
+ * Every fact here comes from content/citation.ts, which holds only what is
+ * publicly stated. Ordered early so no future cap drops it. See the disclosure
+ * note in that file before adding anything.
  */
-function upcomingBlock(): string {
+function companyBlock(): string {
   return [
-    "UPCOMING (announced, pre-launch — this is ALL that is public):",
+    `HIS COMPANY — ${citation.name.toUpperCase()} (live and taking customers; this is ALL that is public about it):`,
     `- ${citation.name} — "${citation.tagline}". Positioning: ${citation.positioning}.`,
-    `- Status: ${citation.status}; not yet launched. Link: ${citation.href}`,
-    `- NOTHING else about ${citation.name} is public. If asked what it does in detail, its stack, funding, timing, team, customers, or metrics, say it is still under the cover and point to ${citation.href}. Never speculate, infer, or connect it to his other work.`,
-    `- "Project Silhouette" on the career timeline is this same venture, still shown locked. Treat them as one thing; reveal nothing beyond the lines above.`,
+    `- What it is: ${citation.summary}`,
+    `- How it works: ${citation.howItWorks.join(" ")}`,
+    `- Status: ${citation.status}, live and taking customers. Link: ${citation.href}`,
+    `- He is its founder (Summer 2026 – Present, see CAREER). "Project Silhouette", the locked placeholder the career timeline showed before the reveal, was this same company.`,
+    `- NOTHING else about ${citation.name} is public. If asked about its stack, customer names or counts, revenue or traction, funding, paid-plan prices, team, or roadmap, say that is not public and point to ${citation.href}. Never speculate, infer, or connect it to his other work.`,
   ].join("\n");
 }
 
@@ -265,7 +270,7 @@ function contactBlock(): string {
 export function buildFactsDigest(cap: number = DIGEST_CHAR_CAP): string {
   const blocks = [
     cafeOriginBlock(), // tiny; first so it always survives the cap
-    upcomingBlock(), // tiny; must survive the cap or Citation answers regress
+    companyBlock(), // small; must survive the cap or Citation answers regress
     contactBlock(),
     careerBlock(), // who he is / current roles — must survive any future cap
     gtmeBlock(), // the GTM engineering body of work — assignment-critical

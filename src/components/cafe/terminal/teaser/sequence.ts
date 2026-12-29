@@ -11,14 +11,18 @@
  * grammar available, so the reduced-motion variant can keep every beat.
  *
  * The order is deliberately the POSTER READ TOP TO BOTTOM: positioning lines,
- * lockup, car, "coming soon", platform badge, URL. The artwork was already a
- * storyboard.
+ * lockup, car, status caption, platform badge, URL. The artwork was already a
+ * storyboard. The caption beat reads content/citation.ts's status ("OUT NOW."
+ * since the 2026-12 launch), so the advert and the terminal's status line can
+ * never disagree.
  *
  * BEATS 1–6 CARRY NO IMAGES. That is not an accident to be optimised away: it
  * is ~4.7s of pure type on black that doubles as the preloader window for
  * car.webp and lockup.webp (see TeaserTakeover's decode gate). Reordering the
  * image beats earlier would break the loading guarantee.
  */
+
+import { citation } from "../../../../../content/citation";
 
 /** One beat of the sequence. `hold` is how long it stays on screen (ms). */
 export type Frame =
@@ -48,6 +52,9 @@ export const POSITIONING_LINES: readonly string[] = [
   "FOR THE PHYSICAL WORLD.",
 ];
 
+/** The sign-off caption, set like the poster's: all caps, full stop. */
+export const STATUS_LINE = `${citation.status.toUpperCase()}.`;
+
 /** The full 12-beat sequence (~11.2s). */
 export const FRAMES: readonly FrameEntry[] = [
   // 1 — the terminal's own signal dies. The only "effect" in the piece, and
@@ -65,8 +72,8 @@ export const FRAMES: readonly FrameEntry[] = [
   { frame: { kind: "car" }, hold: 1600 },
   // 8 — the lockup lands.
   { frame: { kind: "lockup" }, hold: 1400, sfx: "teaserSlam" },
-  // 9–11 — the sign-off, exactly as the poster sets it.
-  { frame: { kind: "line", text: "COMING SOON." }, hold: 1200 },
+  // 9–11 — the sign-off, set the way the poster sets it.
+  { frame: { kind: "line", text: STATUS_LINE }, hold: 1200 },
   { frame: { kind: "badge" }, hold: 900 },
   { frame: { kind: "url" }, hold: 1800 },
   // 12 — back to black before handing the screen back to the scrollback.
@@ -114,4 +121,4 @@ export const DECODE_STALL_CAP_MS = 2000;
 
 /** The single sentence announced to assistive tech in place of the beats. */
 export const TEASER_ANNOUNCEMENT =
-  "Advertisement: Citation — improving geo for the physical world. Coming soon. citation.so";
+  "Advertisement: Citation — improving geo for the physical world. Out now. citation.so";

@@ -55,7 +55,9 @@ test.describe("citation teaser", () => {
     await dismissTakeover(page);
 
     await expect(output).toContainText("CITATION — improving geo for the physical world.");
-    await expect(output).toContainText(/Status: coming soon\./);
+    await expect(output).toContainText("Citation helps local businesses get discovered through AI agents.");
+    await expect(output).toContainText(/Status: out now\./);
+    await expect(output).not.toContainText(/coming soon/i);
     await expect(output).not.toContainText(/proximize/i);
 
     const link = output.getByRole("link", { name: /citation\.so/ });

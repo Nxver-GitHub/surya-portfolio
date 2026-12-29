@@ -40,13 +40,20 @@ describe("markdown alternates", () => {
     expect(markdownForPath("/api/beacon")).toBeNull();
     expect(markdownForPath("/garage/nodegent/extra")).toBeNull();
   });
+
+  it("document Citation, revealed 2026-12, as a current career event", () => {
+    const doc = markdownForPath("/career/citation");
+    expect(doc?.startsWith("# Citation\n")).toBe(true);
+    expect(doc).toContain("Surya Pugazhenthi serves as Founder at Citation (Summer 2026 – Present).");
+    expect(doc).toContain("[Live site](https://citation.so)");
+  });
 });
 
 describe("llms.txt", () => {
   const txt = llmsTxt();
 
   it("follows the llmstxt.org shape: H1, summary quote, sections", () => {
-    expect(txt.startsWith("# Surya Pugazhenthi\n\n> ")).toBe(true);
+    expect(txt.startsWith("# Surya Pugazhenthi\n\n> Surya Pugazhenthi is the founder of Citation")).toBe(true);
     expect(txt).toContain("## Projects");
     expect(txt).toContain("## Optional");
   });

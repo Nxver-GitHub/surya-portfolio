@@ -96,6 +96,31 @@ describe("career content", () => {
       }
     }
   });
+
+  // Owner decision 2026-12-28: the locked "Project Silhouette" placeholder is
+  // revealed as Citation. The placeholder slug never had a page, so nothing
+  // public pointed at it.
+  it("reveals Citation as an unlocked, current Season 3 event", () => {
+    const found = findEvent("citation");
+    expect(found?.season.id).toBe("s3");
+    expect(found?.event).toMatchObject({
+      title: "Citation",
+      org: "Citation",
+      role: "Founder",
+      dates: "Summer 2026 – Present",
+    });
+    expect(found?.event.locked).toBeUndefined();
+    expect(found?.event.links).toEqual([{ label: "Live site", href: "https://citation.so" }]);
+    expect(allEventSlugs).toContain("citation");
+  });
+
+  it("leaves no trace of the Project Silhouette placeholder", () => {
+    expect(findEvent("project-silhouette")).toBeNull();
+    const s3 = seasons.find((s) => s.id === "s3")!;
+    expect(s3.summary).not.toMatch(/took shape|under the car cover/);
+    expect(s3.summary).toContain("Citation");
+    expect(JSON.stringify(seasons)).not.toMatch(/Project Silhouette|Undisclosed/);
+  });
 });
 
 describe("liveries", () => {

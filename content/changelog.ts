@@ -12,6 +12,16 @@ export interface ChangelogEntry {
 
 export const changelog: readonly ChangelogEntry[] = [
   {
+    version: "2.0",
+    date: "December 2026",
+    changes: [
+      "The car cover is off: Surya is now Founder, Citation, and Citation is live at citation.so",
+      "Career: the locked Season 3 entry is revealed as Citation, Summer 2026 – Present",
+      "Ask the café terminal what Surya is working on: the Citation advert now says out now",
+      "Online Lobby: open to Citation customers and partners, with a direct link to citation.so",
+    ],
+  },
+  {
     version: "1.9",
     date: "September 2026",
     changes: [

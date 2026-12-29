@@ -83,7 +83,7 @@ describe("linkify — spec (allowlist only)", () => {
 
 describe("linkify — citation.so (allowlist widening)", () => {
   it("links the exact Citation URL", () => {
-    const segments = linkifySegments(`Status: coming soon.  ${citation.href}`);
+    const segments = linkifySegments(`Status: ${citation.status}.  ${citation.href}`);
     const link = segments.find((s) => s.type === "link");
     expect(link?.href).toBe(citation.href);
     expect(link?.text).toBe(citation.href);

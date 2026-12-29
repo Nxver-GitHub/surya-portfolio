@@ -3,7 +3,7 @@
  *
  * SECURITY CONTRACT: only a strict allowlist ever becomes a link — the site's
  * own internal paths (/garage, /license-center, /career, /missions, /scapes,
- * /cafe, /lobby and subpaths), the exact contact URLs/mailto from
+ * /cafe, /lobby and subpaths), the exact join-control URLs/mailto from
  * content/lobby.ts, and the owner's own citation.so. Arbitrary model-emitted
  * URLs stay plain text (prompt-injection surface: a model reply must never
  * mint a clickable external link).
@@ -38,23 +38,26 @@ const INTERNAL_ROOTS = [
 ] as const;
 
 /**
- * Every exact external href that may become a link: the contact channels from
- * content/lobby.ts, plus the owner's own pre-launch Citation URL.
+ * Every exact external href that may become a link: the join controls from
+ * content/lobby.ts, plus the owner's own Citation URL.
  *
- * Citation is listed here (rather than being added to `joinControls`) because
- * it is NOT a contact channel — putting it in lobby content would also render
- * it as a Lobby join control and inject it into the system prompt's CONTACT
- * block. This stays an explicit, compile-time enumeration of exact strings:
- * no patterns, no wildcards, nothing model-supplied.
+ * Since the 2026-12 launch, citation.so is also a Lobby join control, so it
+ * arrives through `joinControlHrefs()` too. It stays listed here explicitly so
+ * the terminal's Citation answer keeps its clickable link even if the Lobby
+ * control is ever removed; the Set drops the duplicate. This stays an
+ * explicit, compile-time enumeration of exact strings: no patterns, no
+ * wildcards, nothing model-supplied.
  *
- * Consequence, deliberately accepted: the model can now emit a clickable
- * citation.so, since the terminal prompt tells it about the launch. That is
+ * Consequence, deliberately accepted: the model can emit a clickable
+ * citation.so, since the terminal prompt tells it about the company. That is
  * the owner's own domain and the intended call-to-action.
  */
 const ALLOWED_HREFS: readonly string[] = [
-  ...joinControlHrefs().filter((href) => href.startsWith("https://")),
-  emailMailto(),
-  citation.href,
+  ...new Set([
+    ...joinControlHrefs().filter((href) => href.startsWith("https://")),
+    emailMailto(),
+    citation.href,
+  ]),
 ];
 
 /**

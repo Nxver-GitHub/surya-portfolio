@@ -15,11 +15,12 @@ import { credentials } from "../../content/credentials";
 import {
   PERSON_ALTERNATE_NAMES,
   PERSON_EDUCATION,
+  PERSON_JOB_TITLE,
   PERSON_NAME,
+  PERSON_ORG,
   PERSON_PORTRAIT,
   PERSON_PRIOR_SCHOOL,
   PERSON_PROFILES,
-  PERSON_ROLE,
   PERSON_SUMMARY,
   PERSON_TOPICS,
   SITE_DESCRIPTION,
@@ -37,10 +38,12 @@ export function absoluteUrl(path: string): string {
 }
 
 /**
- * The site-wide Person: only what every page's chrome shows (name, role,
- * school, portrait) plus the profiles it links. The richer facts — summary,
- * skills, credentials — live in {@link personDetailJsonLd}, emitted only on
- * the page that renders them. Same @id, so consumers merge the two.
+ * The site-wide Person: only what every page's chrome shows (name, role and
+ * company, school, portrait) plus the profiles it links. The headline
+ * "Founder, Citation" is split into its schema parts: the bare title as
+ * jobTitle, the company as worksFor. The richer facts — summary, skills,
+ * credentials — live in {@link personDetailJsonLd}, emitted only on the page
+ * that renders them. Same @id, so consumers merge the two.
  */
 export function personJsonLd(): JsonLdObject {
   return {
@@ -48,7 +51,12 @@ export function personJsonLd(): JsonLdObject {
     "@id": PERSON_ID,
     name: PERSON_NAME,
     alternateName: [...PERSON_ALTERNATE_NAMES],
-    jobTitle: PERSON_ROLE,
+    jobTitle: PERSON_JOB_TITLE,
+    worksFor: {
+      "@type": "Organization",
+      name: PERSON_ORG.name,
+      url: PERSON_ORG.url,
+    },
     url: SITE_URL,
     image: PERSON_PORTRAIT,
     sameAs: [...PERSON_PROFILES],

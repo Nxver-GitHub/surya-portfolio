@@ -17,9 +17,15 @@ test.describe("career mode", () => {
     expect(errors).toEqual([]);
   });
 
-  test("a locked event has no page", async ({ request }) => {
-    const response = await request.get("/career/project-silhouette");
-    expect(response.status()).toBe(404);
+  test("Citation is revealed as a current event, and its placeholder has no page", async ({ page, request }) => {
+    expect((await request.get("/career/project-silhouette")).status()).toBe(404);
+    await page.goto("/career/citation");
+    await expectRendered(page);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Citation");
+    const main = page.getByRole("main");
+    await expect(main).toContainText("Summer 2026 – Present");
+    await expect(main).toContainText("serves as Founder at Citation");
+    await expect(main.getByRole("link", { name: /Live site/ })).toHaveAttribute("href", "https://citation.so");
   });
 });
 

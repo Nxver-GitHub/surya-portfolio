@@ -48,7 +48,7 @@ test.describe("lobby contact plates", () => {
   test("external plates open in a new tab with safe rel", async ({ page }) => {
     await page.goto("/lobby");
     await expectRendered(page);
-    for (const name of [/GitHub/, /LinkedIn/, /Book a call/]) {
+    for (const name of [/GitHub/, /LinkedIn/, /Book a call/, /Visit Citation/]) {
       const link = page.getByRole("link", { name });
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", /noopener/);

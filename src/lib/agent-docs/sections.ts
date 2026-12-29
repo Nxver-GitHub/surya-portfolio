@@ -19,6 +19,7 @@ import {
   PERSON_ALTERNATE_NAMES,
   PERSON_EDUCATION,
   PERSON_NAME,
+  PERSON_ORG,
   PERSON_PRIOR_SCHOOL,
   PERSON_PROFILES,
   PERSON_ROLE,
@@ -35,6 +36,7 @@ export function aboutMd(): string {
       ["Name", PERSON_NAME],
       ["Also known as", PERSON_ALTERNATE_NAMES.join(", ")],
       ["Role", PERSON_ROLE],
+      ["Company", `${PERSON_ORG.name}, ${PERSON_ORG.url}`],
       [
         "Education",
         `${PERSON_EDUCATION.degree}, ${PERSON_EDUCATION.department}, ${PERSON_EDUCATION.school} (${PERSON_EDUCATION.year}); ${PERSON_PRIOR_SCHOOL.degree}, ${PERSON_PRIOR_SCHOOL.school}`,

@@ -5,6 +5,7 @@
  * content and render as locked chips until those pavilions ship.
  */
 
+import { citation } from "./citation";
 import { credentialById } from "./credentials";
 
 /**
@@ -333,7 +334,7 @@ export const seasons: readonly Season[] = [
     name: "Bay Area",
     period: "2026 – Present",
     summary:
-      "The post-grad season: scouted pre-seed and seed founders full-time at 16VC (Jun – Oct 2026) while something new took shape under the car cover.",
+      "The post-grad season: scouted pre-seed and seed founders full-time at 16VC (Jun – Oct 2026) and started Citation over the summer; the car cover is now off, and it is live and taking customers.",
     events: [
       {
         slug: "16vc",
@@ -382,18 +383,25 @@ export const seasons: readonly Season[] = [
         ],
       },
       {
-        slug: "project-silhouette",
-        title: "Project Silhouette",
-        org: "Undisclosed",
-        role: "Builder",
-        dates: "2026 – ?",
-        result: "Under the cover. Ask the café terminal what's coming next.",
+        slug: "citation",
+        title: "Citation",
+        org: "Citation",
+        role: "Founder",
+        dates: "Summer 2026 – Present",
+        result:
+          "Launched Citation, which grades whether AI engines recommend a U.S. local business — live and taking customers",
         story: {
-          problem: "Under the car cover until it is ready.",
-          actions: ["In active development — nothing revealed yet."],
-          results: "To be announced.",
+          problem:
+            "A local business has no easy way to see whether AI engines like ChatGPT, Gemini and Claude recommend it, or which local rivals they name instead.",
+          actions: [
+            "Started Citation over the summer as a side project that turned into a business, built on one premise: help local businesses get discovered through AI agents.",
+            "Built the grade: 12 questions asked of three AI engines, with the 36 stored real answers turned into one grade against the business's local rivals.",
+            "Made the first grade free, about two minutes and no sign-up, with a paid plan that re-measures weekly, emails when the grade drops or a rival passes, and flags AI getting hours, address or phone wrong, plus a done-for-you service that makes the fixes.",
+          ],
+          results:
+            "Live at citation.so and taking customers: the scout who spent the season meeting founders is now one.",
         },
-        locked: true,
+        links: [{ label: "Live site", href: citation.href }],
       },
     ],
   },

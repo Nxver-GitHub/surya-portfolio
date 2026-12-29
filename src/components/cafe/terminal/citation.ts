@@ -1,7 +1,7 @@
 /**
- * citation — the "what is Surya working on next" teaser. Pure helpers,
- * mirroring the portrait (portrait.ts), café-origin (cafeOrigin.ts) and
- * meetup (meetup.ts) seams.
+ * citation — the "what is Surya working on?" answer: his company, Citation,
+ * which is live. Pure helpers, mirroring the portrait (portrait.ts),
+ * café-origin (cafeOrigin.ts) and meetup (meetup.ts) seams.
  *
  * IMPORTANT — this matcher is NOT like its siblings. The others ADD a card
  * beside a model answer, so a false positive is harmless. This one REPLACES
@@ -96,15 +96,17 @@ export function makeCitationPosterLine(): TerminalLine {
 }
 
 /**
- * The full teaser response: poster card, the public one-liner, the status and
- * link, then the Garage pointer. This is what the scrollback keeps forever —
- * the takeover cinematic is ephemeral, so a visitor who skipped it (or got
- * interrupted) can still reach citation.so from the log.
+ * The full response: poster card, the public one-liner and what it does, the
+ * status and link, then the Garage pointer. This is what the scrollback keeps
+ * forever — the takeover cinematic is ephemeral, so a visitor who skipped it
+ * (or got interrupted) can still reach citation.so from the log. Every word
+ * comes from content/citation.ts; nothing is hard-coded here.
  */
 export function makeCitationLines(): TerminalLine[] {
   return [
     makeCitationPosterLine(),
     makeLine("reply", `${citation.name.toUpperCase()} — ${citation.tagline}.`),
+    makeLine("reply", citation.summary),
     makeLine("system", `Status: ${citation.status}.  ${citation.href}`),
     makeLine("system", ""),
     makeLine("system", "Shipped work lives in the Garage: /garage"),
