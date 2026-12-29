@@ -354,6 +354,48 @@ export const cars: readonly Car[] = [
     careerEventSlug: "bake-off-theory",
     missionId: "theory-bake-off-2026",
   },
+  // Garage-only by the owner's call: it did not place, so it has no Mission
+  // card (Missions are podiums only), no Career event and no licence evidence.
+  {
+    id: "exchangent",
+    name: "Exchangent",
+    carClass: "GT1 Hackathon Special",
+    status: "silhouette",
+    livery: "martini",
+    tagline:
+      "An agent-to-agent marketplace: a buyer's agent and sellers' agents negotiate the deal, and a person approves only the payment.",
+    performance: [
+      "Buyer and seller agents trade offers and counters on their own, demoed in ChatGPT and Claude",
+      "Two MCP servers with 34 tools, so any AI platform with connectors can buy or sell",
+      "Rules enforced on the server, so an agent cannot move money without a person's approval",
+    ],
+    drivetrain: [
+      "MCP",
+      "Manufact",
+      "Inkbox agent-to-agent messaging",
+      "Stripe Checkout",
+      "InsForge",
+    ],
+    lapRecord:
+      "Working demo, built in two days at Y Combinator's Make Something Agents Want hackathon, Oct 2026",
+    raced: "Oct 2026",
+    links: [
+      { label: "View code", href: "https://github.com/jaximus808/Exchangent" },
+      { label: "Try it", href: "https://web-five-jet-34.vercel.app/" },
+      {
+        label: "Watch the demo",
+        href: "https://www.youtube.com/watch?v=TeSanVY8MK8",
+      },
+      {
+        label: "Hackathon page",
+        href: "https://events.ycombinator.com/MakeSomethingAgentsWant",
+      },
+    ],
+    team: [
+      { name: "Surya Pugazhenthi", role: "Co-builder" },
+      { name: "Jaxon Poentis", role: "Co-builder" },
+    ],
+  },
   {
     id: "stealth",
     name: "???",

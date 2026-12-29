@@ -240,4 +240,34 @@ describe("missions", () => {
     expect(evidence[0].carId).toBe("big-back-bakery");
     expect(evidence[0].careerEventId).toBe("bake-off-theory");
   });
+
+  // Exchangent is a Garage project and nothing else: it did not place, so it
+  // has no Mission card (Missions are podiums only), no Career event and no
+  // licence evidence. The entry must not grow those links by accident.
+  it("keeps Exchangent a Garage-only project", async () => {
+    const { missionById } = await import("../content/missions");
+    const { carById, detailCars } = await import("../content/cars");
+    const { licenses } = await import("../content/licenses");
+    const car = carById.get("exchangent");
+    expect(car, "exchangent car").toBeDefined();
+    expect(car?.status).toBe("silhouette");
+    expect(car?.raced).toBe("Oct 2026");
+    expect(car?.missionId).toBeUndefined();
+    expect(car?.careerEventSlug).toBeUndefined();
+    expect(car?.modelPath).toBeUndefined();
+    expect(detailCars.map((c) => c.id)).toContain("exchangent");
+    for (const link of car?.links ?? []) {
+      expect(link.href.startsWith("https://"), link.href).toBe(true);
+    }
+    expect([...missionById.values()].some((m) => m.carId === "exchangent")).toBe(false);
+    expect(
+      seasons.some((s) => s.events.some((e) => e.carIds?.includes("exchangent"))),
+    ).toBe(false);
+    expect(
+      licenses.flatMap((l) => l.tests).some((t) => t.carId === "exchangent"),
+    ).toBe(false);
+    // No placement was won, so the copy must not claim one.
+    const copy = [car?.tagline, car?.lapRecord, ...(car?.performance ?? [])].join(" ");
+    expect(copy).not.toMatch(/\b(1st|2nd|3rd|place|winner|won|prize)\b/i);
+  });
 });
