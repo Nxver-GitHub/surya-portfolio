@@ -49,10 +49,11 @@ export const OWNER_NAME = "Surya Pugazhenthi";
  * so the model answered career questions from scraps in other blocks and
  * guessed wrong about role tenure. Raised from 12k when the GTME block landed,
  * and from 14k when the Cloudflare migration licence entry pushed the digest 20
- * characters past it: a silent drop of a whole block is the failure mode this
+ * characters past it, and to 17k when the Bake Off entries pushed the GUIDED
+ * TOURS block past 16k: a silent drop of a whole block is the failure mode this
  * cap must never cause.
  */
-export const DIGEST_CHAR_CAP = 16_000;
+export const DIGEST_CHAR_CAP = 17_000;
 
 /** Collapse whitespace so multi-line content copy serializes to one tidy line. */
 function oneLine(text: string): string {

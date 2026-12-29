@@ -40,7 +40,7 @@ describe("career page ledes", () => {
   it("overrides restate the page's dates and never the generated employment phrasing", () => {
     const overridden = events.filter((e) => e.lede);
     expect(overridden.map((e) => e.slug).sort()).toEqual(
-      ["benefitfinder-cruzhacks", "credence-ef-hackathon", "slugspace", "tripweaver-locus"],
+      ["bake-off-theory", "benefitfinder-cruzhacks", "credence-ef-hackathon", "slugspace", "tripweaver-locus"],
     );
     for (const e of overridden) {
       const lede = e.lede!.toLowerCase();

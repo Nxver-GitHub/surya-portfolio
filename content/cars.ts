@@ -318,6 +318,43 @@ export const cars: readonly Car[] = [
     ],
   },
   {
+    id: "big-back-bakery",
+    name: "Big Back Bakery",
+    carClass: "GT1 Hackathon Special",
+    status: "silhouette",
+    livery: "jager",
+    tagline:
+      "A two-person bakery: an AI agent that investigates the books and prices the odds, and the human who makes the call.",
+    performance: [
+      "3rd place of 193 solo players at Theory Ventures' Great Business Bake Off",
+      "$37,695.47 profit when scoring closed on day 289",
+      "10,000 simulated demand scenarios run locally to compare bake quantities",
+      "$2,000 in OpenAI credits",
+    ],
+    drivetrain: [
+      "Fable 5.2 in Claude Code",
+      "MotherDuck",
+      "DuckDB",
+      "Python",
+      "SQL",
+      "Monte Carlo simulation",
+    ],
+    lapRecord: "3rd of 193 — The Great Business Bake Off, Dec 2026",
+    raced: "Dec 2026",
+    links: [
+      {
+        label: "View code",
+        href: "https://github.com/Nxver-GitHub/Bake-Off-Hack",
+      },
+      {
+        label: "Theory Ventures write-up",
+        href: "https://theoryvc.com/blog-posts/still-riding-the-sugar-high-celebrating-the-winners-of-the-great-business-bake-off",
+      },
+    ],
+    careerEventSlug: "bake-off-theory",
+    missionId: "theory-bake-off-2026",
+  },
+  {
     id: "stealth",
     name: "???",
     status: "locked",

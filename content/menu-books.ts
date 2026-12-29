@@ -138,7 +138,7 @@ export const menuBooks: readonly MenuBook[] = [
     title: "Hackathon Grand Prix",
     audience: "For engineers judging how he builds under time pressure",
     blurb:
-      "Two podium hackathon builds set side by side — the same 36-hour discipline, two different problem spaces — with the mission cards that scored them.",
+      "Three podium hackathon builds set side by side — two 36-hour builds and a solo run on a live clock, three different problem spaces — with the mission cards that scored them.",
     tasks: [
       {
         id: "tournament-tripweaver-car",
@@ -167,6 +167,13 @@ export const menuBooks: readonly MenuBook[] = [
         description:
           "The CruzHacks 2025 mission card: Best Beginner Hack, later featured by Santa Cruz Works as one of five winning projects with startup potential.",
         target: { kind: "missions", missionId: "cruzhacks-2025" },
+      },
+      {
+        id: "tournament-bakeoff-mission",
+        label: "Grid 3 result sheet",
+        description:
+          "The Great Business Bake Off mission card: a solo run against 193 players, with an AI agent doing the analysis and Surya making the calls. 3rd place, $37,695.47 profit.",
+        target: { kind: "missions", missionId: "theory-bake-off-2026" },
       },
     ],
     anchor: { x: -2.97, y: 0.98, z: 2.33 },
