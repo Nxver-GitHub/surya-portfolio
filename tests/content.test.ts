@@ -96,6 +96,31 @@ describe("career content", () => {
       }
     }
   });
+
+  // Owner decision 2026-12-28: the locked "Project Silhouette" placeholder is
+  // revealed as Citation. The placeholder slug never had a page, so nothing
+  // public pointed at it.
+  it("reveals Citation as an unlocked, current Season 3 event", () => {
+    const found = findEvent("citation");
+    expect(found?.season.id).toBe("s3");
+    expect(found?.event).toMatchObject({
+      title: "Citation",
+      org: "Citation",
+      role: "Founder",
+      dates: "Summer 2026 – Present",
+    });
+    expect(found?.event.locked).toBeUndefined();
+    expect(found?.event.links).toEqual([{ label: "Live site", href: "https://citation.so" }]);
+    expect(allEventSlugs).toContain("citation");
+  });
+
+  it("leaves no trace of the Project Silhouette placeholder", () => {
+    expect(findEvent("project-silhouette")).toBeNull();
+    const s3 = seasons.find((s) => s.id === "s3")!;
+    expect(s3.summary).not.toMatch(/took shape|under the car cover/);
+    expect(s3.summary).toContain("Citation");
+    expect(JSON.stringify(seasons)).not.toMatch(/Project Silhouette|Undisclosed/);
+  });
 });
 
 describe("liveries", () => {
@@ -192,5 +217,27 @@ describe("missions", () => {
         }
       }
     }
+  });
+
+  it("wires the Bake Off mission, car, career event and licence evidence together", async () => {
+    const { missionById } = await import("../content/missions");
+    const { carById } = await import("../content/cars");
+    const { licenses } = await import("../content/licenses");
+    const mission = missionById.get("theory-bake-off-2026");
+    const car = carById.get("big-back-bakery");
+    const found = findEvent("bake-off-theory");
+    expect(mission?.carId).toBe("big-back-bakery");
+    expect(mission?.careerEventSlug).toBe("bake-off-theory");
+    expect(car?.status).toBe("silhouette");
+    expect(car?.missionId).toBe("theory-bake-off-2026");
+    expect(car?.careerEventSlug).toBe("bake-off-theory");
+    expect(found?.event.carIds).toEqual(["big-back-bakery"]);
+    expect(found?.event.missionIds).toEqual(["theory-bake-off-2026"]);
+    const evidence = licenses
+      .flatMap((l) => l.tests)
+      .filter((t) => t.missionId === "theory-bake-off-2026");
+    expect(evidence).toHaveLength(1);
+    expect(evidence[0].carId).toBe("big-back-bakery");
+    expect(evidence[0].careerEventId).toBe("bake-off-theory");
   });
 });

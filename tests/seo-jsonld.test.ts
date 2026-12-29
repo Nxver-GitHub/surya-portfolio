@@ -4,7 +4,11 @@ import { credentials } from "../content/credentials";
 import { emailAddress } from "../content/lobby";
 import {
   PERSON_ALTERNATE_NAMES,
+  PERSON_HEADLINE,
   PERSON_PROFILES,
+  PERSON_ROLE,
+  PERSON_SCHOOL_LINE,
+  PERSON_SUMMARY,
   SITE_DESCRIPTION,
   SITE_TITLE,
 } from "../src/lib/identity";
@@ -20,11 +24,30 @@ import { projectLede } from "../src/lib/project-lede";
 import { SITE_URL } from "../src/lib/site";
 
 describe("site identity", () => {
-  it("leads with the durable role, never a current employer", () => {
-    expect(SITE_TITLE).toContain("Surya Pugazhenthi");
-    expect(SITE_TITLE).toContain("Product Builder");
-    expect(SITE_TITLE).not.toMatch(/16VC/);
-    expect(SITE_DESCRIPTION).not.toMatch(/16VC/);
+  // Owner decision 2026-12-28: the headline names his own company, superseding
+  // the employer-free "Product Builder" rule.
+  it("leads with Founder, Citation and the UC Santa Cruz degree", () => {
+    expect(PERSON_ROLE).toBe("Founder, Citation");
+    expect(PERSON_SCHOOL_LINE).toBe("UC Santa Cruz · B.S. Computer Science");
+    expect(PERSON_HEADLINE).toBe("Founder, Citation · UC Santa Cruz Computer Science");
+    expect(SITE_TITLE).toBe(
+      "Surya Pugazhenthi — Founder, Citation · UC Santa Cruz Computer Science",
+    );
+    expect(SITE_DESCRIPTION).toBe(
+      "Surya Pugazhenthi is the founder of Citation and a UC Santa Cruz computer science graduate (2026). Projects, hackathon results, career history, skills and contact.",
+    );
+  });
+
+  it("drops the retired headline and every past employer", () => {
+    for (const text of [SITE_TITLE, SITE_DESCRIPTION, PERSON_SUMMARY, PERSON_HEADLINE]) {
+      expect(text).not.toMatch(/Product Builder|product builder|'26|16VC/);
+    }
+  });
+
+  it("describes Citation only in the owner's own public words", () => {
+    expect(PERSON_SUMMARY).toContain(
+      "is the founder of Citation, which helps local businesses get discovered through AI agents.",
+    );
   });
 
   it("uses only the owner-approved alternate names", () => {
@@ -48,9 +71,17 @@ describe("Person JSON-LD", () => {
     expect((personDetailJsonLd() as Record<string, unknown>)["@id"]).toBe(person["@id"]);
   });
 
-  it("states no employer", () => {
-    expect(person.worksFor).toBeUndefined();
-    expect(person.jobTitle).toBe("Product Builder");
+  it("splits the headline into a bare jobTitle and a worksFor Organization", () => {
+    expect(person.jobTitle).toBe("Founder");
+    expect(person.worksFor).toEqual({
+      "@type": "Organization",
+      name: "Citation",
+      url: "https://citation.so",
+    });
+  });
+
+  it("keeps the company site out of the Person's sameAs profiles", () => {
+    expect(person.sameAs).not.toContain("https://citation.so");
   });
 
   it("carries the UCSC degree and every verified credential", () => {
@@ -82,7 +113,7 @@ describe("BreadcrumbList", () => {
 describe("project pages", () => {
   it("exist for hero and silhouette cars only", () => {
     const ids = detailCars.map((c) => c.id);
-    expect(ids).toHaveLength(8);
+    expect(ids).toHaveLength(9);
     expect(ids).not.toContain("stealth");
     for (const car of cars.filter((c) => c.status !== "locked")) {
       expect(ids).toContain(car.id);

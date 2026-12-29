@@ -5,6 +5,7 @@
  * as chrome ("Join via LinkedIn"), facts in plain English.
  */
 
+import { citation } from "./citation";
 import { resume } from "./resume";
 
 export interface LobbyRoom {
@@ -16,9 +17,15 @@ export interface StatusChip {
   label: string;
 }
 
+/**
+ * "citation" is the owner's company site, not a personal profile: it is NOT
+ * among the channels src/lib/identity.ts lists as the Person's sameAs
+ * profiles (github, linkedin, x), and it reaches the JSON-LD as worksFor.
+ */
 export type JoinChannel =
   | "email"
   | "calendly"
+  | "citation"
   | "resume"
   | "github"
   | "linkedin"
@@ -90,7 +97,7 @@ export const lobbyRoom: LobbyRoom = {
 
 export const statusChips: readonly StatusChip[] = [
   { label: "Open to founder intros" },
-  { label: "Exploring roles" },
+  { label: "Open to Citation customers & partners" },
   { label: "Open to hackathon teammates" },
 ];
 
@@ -100,9 +107,17 @@ export const joinControls: readonly JoinControl[] = [
     label: "Email",
   },
   {
+    // The channel id is historical: the booking page moved from Calendly to
+    // the owner's personal Cal.com profile in 2026-12. Citation inquiries go
+    // through the `citation` control, not this one.
     channel: "calendly",
     label: "a call",
-    href: "https://calendly.com/suryaoncall/surya-s-vc-scout-office-hours",
+    href: "https://cal.com/surya-pugazhenthi/intro-call-with-surya",
+  },
+  {
+    channel: "citation",
+    label: citation.name,
+    href: citation.href,
   },
   {
     channel: "resume",

@@ -33,8 +33,8 @@ test.describe("wrapped stints", () => {
       expect(res.status()).toBe(200);
       const body = await res.text();
       expect(body).toContain(stint.lede);
-      // Season 3 itself is still "2026 – Present" (Project Silhouette runs on);
-      // only the stint must not read as current.
+      // Season 3 itself is still "2026 – Present" (Citation runs on); only
+      // the stint must not read as current.
       expect(body).not.toMatch(/2026 – Present\)\.|serves as/);
       expect(body).not.toMatch(/(Jan|Feb|Jun) 2026 – Present/);
     });
@@ -69,10 +69,10 @@ test.describe("wrapped stints", () => {
     expect(body).not.toMatch(/Jun 2026 – Present|Feb 2026 – Present|Jan 2026 – Present/);
   });
 
-  test("the home OG card drops the 16VC tagline", async ({ page, request }) => {
+  test("the home OG card carries the founder headline, not a past role", async ({ page, request }) => {
     await page.goto("/");
     const alt = await page.locator('meta[property="og:image:alt"]').first().getAttribute("content");
-    expect(alt).toBe("Surya Pugazhenthi — Product Builder, CS Alum @ UCSC");
+    expect(alt).toBe("Surya Pugazhenthi — Founder, Citation · UC Santa Cruz Computer Science");
     const src = await page.locator('meta[property="og:image"]').first().getAttribute("content");
     const img = await request.get(new URL(src!).pathname + new URL(src!).search);
     expect(img.status()).toBe(200);

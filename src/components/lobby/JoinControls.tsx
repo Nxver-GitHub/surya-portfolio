@@ -11,6 +11,7 @@ interface JoinControlsProps {
 const VERB_BY_CHANNEL: Record<JoinControl["channel"], string> = {
   email: "",
   calendly: "Book",
+  citation: "Visit",
   resume: "Download",
   github: "View on",
   linkedin: "Join via",
@@ -33,8 +34,9 @@ function controlLabel(control: JoinControl): string {
  * Join-the-lobby control row: Email and Book-a-call are the solid hot-plate
  * primary CTAs (the two highest-intent channels — owner call, 2026-07);
  * Résumé is a stamped plate that downloads the Driver Profile PDF directly;
- * GitHub/LinkedIn/X are stamped black plate buttons with the standard keyline
- * and open in a new tab with safe rel attributes. The email plate assembles
+ * Citation (the owner's company site) and GitHub/LinkedIn/X are stamped black
+ * plate buttons with the standard keyline and open in a new tab with safe rel
+ * attributes. The email plate assembles
  * its mailto after hydration so the address never sits in static HTML.
  */
 export function JoinControls({ controls }: JoinControlsProps) {

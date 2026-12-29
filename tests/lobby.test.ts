@@ -13,7 +13,8 @@ import { findEvent } from "../content/career";
 const EXPECTED_JOIN_HREFS: Record<string, string | undefined> = {
   email: undefined,
   resume: "/resume/Surya_Pugazhenthi_Resume.pdf",
-  calendly: "https://calendly.com/suryaoncall/surya-s-vc-scout-office-hours",
+  calendly: "https://cal.com/surya-pugazhenthi/intro-call-with-surya",
+  citation: "https://citation.so",
   github: "https://github.com/Nxver-GitHub",
   linkedin: "https://www.linkedin.com/in/surya-pugazhenthi",
   x: "https://x.com/surpugaz",
@@ -42,14 +43,25 @@ describe("lobby status chips", () => {
       expect(chip.label).toBeTruthy();
     }
   });
+
+  it("states customer/partner intent, not job-seeking (owner, 2026-12-28)", () => {
+    const labels = statusChips.map((c) => c.label);
+    expect(labels).toContain("Open to Citation customers & partners");
+    expect(labels.join(" ")).not.toMatch(/roles|hiring|job/i);
+  });
 });
 
 describe("lobby join controls", () => {
-  it("has exactly six join controls", () => {
-    expect(joinControls).toHaveLength(6);
+  it("has exactly seven join controls", () => {
+    expect(joinControls).toHaveLength(7);
   });
 
-  it("pins the exact six join channels and hrefs (regression)", () => {
+  it("links Citation as its own join control", () => {
+    const control = joinControls.find((c) => c.channel === "citation");
+    expect(control).toEqual({ channel: "citation", label: "Citation", href: "https://citation.so" });
+  });
+
+  it("pins the exact seven join channels and hrefs (regression)", () => {
     expect(joinControls.map((c) => c.channel).sort()).toEqual(
       Object.keys(EXPECTED_JOIN_HREFS).sort(),
     );

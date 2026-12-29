@@ -64,6 +64,13 @@ describe("menu books — structure", () => {
     }
   });
 
+  it("pitches the Quick Lap at anyone short on time, not hiring managers", () => {
+    // Owner decision 2026-12-28: no longer job-hunting. The id and tasks stay.
+    const book = menuBookById.get("recruiter-misc");
+    expect(book?.audience).toBe("For anyone short on time");
+    expect(menuBooks.map((b) => b.audience).join(" ")).not.toMatch(/hiring|recruit/i);
+  });
+
   it("gives every book a title, audience, and blurb", () => {
     for (const b of menuBooks) {
       expect(b.title, b.id).toBeTruthy();

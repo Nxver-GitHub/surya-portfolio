@@ -5,6 +5,7 @@
  * content and render as locked chips until those pavilions ship.
  */
 
+import { citation } from "./citation";
 import { credentialById } from "./credentials";
 
 /**
@@ -333,7 +334,7 @@ export const seasons: readonly Season[] = [
     name: "Bay Area",
     period: "2026 – Present",
     summary:
-      "The post-grad season: scouted pre-seed and seed founders full-time at 16VC (Jun – Oct 2026) while something new took shape under the car cover.",
+      "The post-grad season: scouted pre-seed and seed founders full-time at 16VC (Jun – Oct 2026) and started Citation over the summer; the car cover is now off, and it is live and taking customers.",
     events: [
       {
         slug: "16vc",
@@ -382,18 +383,55 @@ export const seasons: readonly Season[] = [
         ],
       },
       {
-        slug: "project-silhouette",
-        title: "Project Silhouette",
-        org: "Undisclosed",
-        role: "Builder",
-        dates: "2026 – ?",
-        result: "Under the cover. Ask the café terminal what's coming next.",
+        slug: "bake-off-theory",
+        logo: "/logos/theory.png",
+        title: "Big Back Bakery at The Great Business Bake Off",
+        org: "Theory Ventures",
+        role: "Solo competitor",
+        dates: "Dec 2026",
+        result: "3rd place of 193 solo players — $37,695.47 profit",
+        lede:
+          "Surya Pugazhenthi placed 3rd overall of 193 solo players at Theory Ventures' Great Business Bake Off (Dec 2026) as a solo competitor, running his bakery, Big Back Bakery, as a two-person shop with an AI agent.",
         story: {
-          problem: "Under the car cover until it is ready.",
-          actions: ["In active development — nothing revealed yet."],
-          results: "To be announced.",
+          problem:
+            "Every player inherited a simulated bakery and had to make timed business decisions, from prices and bake quantities to marketing offers and a second-shop lease, while it kept operating. The most profitable bakery won.",
+          actions: [
+            "Ran the bakery as a two-person shop: the agent investigated its sales, waste, price and staff records in MotherDuck, estimated the value of each option and stated its confidence; the final call was always his.",
+            "The night before, had the agent research poker-inspired risk management, game theory and Monte Carlo methods, then question him to refine a playbook.",
+            "Worked in Fable 5.2 in a clean Claude Code session with MotherDuck as the only MCP integration, using SQL and Python for the numbers, including 10,000 simulated demand scenarios run on his own CPU to compare bake quantities.",
+          ],
+          results:
+            "Finished 3rd overall with $37,695.47 in profit when scoring closed on day 289, and won $2,000 in OpenAI credits. He and the agent caught mistakes and revised earlier conclusions as new evidence appeared; when the data was incomplete, he made the call himself.",
         },
-        locked: true,
+        carIds: ["big-back-bakery"],
+        missionIds: ["theory-bake-off-2026"],
+        links: [
+          {
+            label: "Theory Ventures write-up",
+            href: "https://theoryvc.com/blog-posts/still-riding-the-sugar-high-celebrating-the-winners-of-the-great-business-bake-off",
+          },
+        ],
+      },
+      {
+        slug: "citation",
+        title: "Citation",
+        org: "Citation",
+        role: "Founder",
+        dates: "Summer 2026 – Present",
+        result:
+          "Launched Citation, which grades whether AI engines recommend a U.S. local business — live and taking customers",
+        story: {
+          problem:
+            "A local business has no easy way to see whether AI engines like ChatGPT, Gemini and Claude recommend it, or which local rivals they name instead.",
+          actions: [
+            "Started Citation over the summer as a side project that turned into a business, built on one premise: help local businesses get discovered through AI agents. He runs it solo and bootstrapped.",
+            "Built the grade: 12 questions asked of three AI engines, with the 36 stored real answers turned into one grade against the business's local rivals.",
+            "Made the first grade free, about two minutes and no sign-up, with a paid plan that re-measures weekly, emails when the grade drops or a rival passes, and watches for AI getting hours, address or phone wrong, plus a done-for-you service that makes the fixes.",
+          ],
+          results:
+            "Live at citation.so and taking customers: the scout who spent the season meeting founders is now one.",
+        },
+        links: [{ label: "Live site", href: citation.href }],
       },
     ],
   },

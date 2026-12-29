@@ -63,7 +63,7 @@ const PAVILION_DOCS: Readonly<Record<string, () => string>> = {
         `- ${pageLink("Hackathons", "/missions")}: competitions and outcomes`,
         `- ${pageLink("Skills", "/license-center")}: skills, each backed by evidence`,
         `- ${pageLink("GTM engineering case studies", "/special-stage")}`,
-        `- ${pageLink("Reading paths", "/cafe")}: curated tours for founders, investors and hiring managers`,
+        `- ${pageLink("Reading paths", "/cafe")}: curated tours for founders, investors and engineers`,
         `- ${pageLink("Photography", "/scapes")}`,
         `- ${pageLink("Contact", "/lobby")}`,
       ].join("\n"),

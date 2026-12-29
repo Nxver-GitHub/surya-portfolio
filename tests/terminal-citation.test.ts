@@ -97,8 +97,10 @@ describe("makeCitationLines", () => {
     const lines = makeCitationLines();
     const text = lines.map((l) => l.text).join("\n");
     expect(text).toContain(citation.tagline);
+    expect(text).toContain(citation.summary);
     expect(text).toContain(citation.href);
-    expect(text).toContain(citation.status);
+    expect(text).toContain("Status: out now.");
+    expect(text).not.toMatch(/coming soon/i);
   });
 
   it("points shipped work at the Garage, for false positives", () => {
@@ -115,7 +117,7 @@ describe("makeCitationLines", () => {
       .map((l) => l.text)
       .join(" ")
       .toLowerCase();
-    for (const forbidden of ["funding", "raise", "seed", "launch date", "customers", "revenue"]) {
+    for (const forbidden of ["funding", "raise", "seed", "launch date", "customers", "revenue", "bootstrapped", "solo", "$"]) {
       expect(text).not.toContain(forbidden);
     }
   });

@@ -66,10 +66,10 @@ export function llmsTxt(): string {
       ),
     ].join("\n"),
     "## Contact",
-    entry("Contact", "/lobby", "email, booking link, GitHub, LinkedIn, X"),
+    entry("Contact", "/lobby", "email, booking link, Citation, GitHub, LinkedIn, X"),
     "## Optional",
     [
-      entry("Reading paths", "/cafe", "curated tours for founders, investors and hiring managers"),
+      entry("Reading paths", "/cafe", "curated tours for founders, investors and engineers"),
       entry("Photography", "/scapes", "photo gallery"),
       `- [Full text](${absoluteUrl("/llms-full.txt")}): every fact on the site in one file`,
     ].join("\n"),
