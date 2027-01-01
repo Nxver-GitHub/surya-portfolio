@@ -26,6 +26,14 @@ export default defineConfig({
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     reducedMotion: "reduce",
+    // Run on the system Google Chrome (auto-updated, security-patched) instead of
+    // the Chromium build pinned by Playwright, which lags Chrome stable fixes
+    // (Nov 2026: 1.64.1 shipped 156.0.8078.4, missing CVE-2026-118306 et al).
+    // Playwright also launches with --no-sandbox by default; re-enable it locally.
+    // CI runners (ubuntu-24.04) restrict unprivileged user namespaces, so the
+    // sandbox cannot start there; CI only hits localhost.
+    channel: "chrome",
+    launchOptions: { chromiumSandbox: !process.env.CI },
   },
   projects: [
     {
